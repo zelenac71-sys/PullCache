@@ -29,6 +29,25 @@
 #accountList svg{width:18px;height:18px;stroke:#bdaaff;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
 #accountList button:hover,#accountList button:focus-visible{background:#302853}
 @media(max-width:520px){#account{gap:5px;padding:0}}
+
+#trend{margin:20px 0;padding:22px;overflow:hidden}
+.trendHead,#ranges,#trendRead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trendHead{justify-content:space-between}
+#trend h3{margin:0 0 5px;font-size:18px}
+#trend small{color:#bdb2ea}
+#ranges{gap:3px;background:#0d1020;padding:4px;border-radius:12px}
+#ranges button{font-size:13px;font-weight:600;background:transparent;color:#bec2db;border:0;padding:8px 12px}
+#ranges button:hover{background:#292444}
+#ranges button[aria-pressed=true]{color:white;background:#6649ce}
+#trendRead{margin:16px 0 4px;font-variant-numeric:tabular-nums}
+#trendRead strong{font-size:26px}
+#trendRead span{font-size:13px;color:#b9bfd7}
+#trendRead em{font-size:13px;font-style:normal;padding:4px 8px;border-radius:7px;background:#20273a}
+#plot{display:block;height:256px;touch-action:pan-y;cursor:crosshair;outline-offset:3px}
+#plot[hidden],#trendRead[hidden],#ranges[hidden]{display:none}
+#plot text{fill:#adb3d0;font:12px system-ui}
+#plot:focus-visible{outline:2px solid #aa91ff}
+@media(max-width:620px){#trend{padding:14px}#ranges{width:100%;gap:1px}#ranges button{padding:8px 3px;flex:auto;font-size:12px}#plot{height:215px}#plot text{font-size:10px}}
 </style><header><h1 class="brand" tabindex="0" aria-label="PullCache – Beyond collecting."><svg class="brand-ball" viewBox="0 0 44 44" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><circle class="ball-light" cx="22" cy="21" r="24" fill="url(#glow)"/><path d="M3 22 A19 19 0 0 0 41 22 Z" fill="#f5f5fa" stroke="#242638" stroke-width="3"/><g class="ball-top"><path d="M3 22 A19 19 0 0 1 41 22 Z" fill="#ef4444" stroke="#242638" stroke-width="3"/><path d="M9 15 Q13 7 22 7" stroke="#ffb1b1" stroke-width="3" fill="none" stroke-linecap="round"/></g><circle cx="22" cy="22" r="7" fill="#fff" stroke="#242638" stroke-width="3"/><circle cx="22" cy="22" r="3" fill="#d5d9e7"/></svg><span class="wordmark"><span>Pull<strong>Cache</strong></span><small lang="en">Beyond collecting.</small></span></h1><nav id="nav"></nav>
 <div class="profile" role="group" aria-label="Ukázkový profil">
 <button type="button" id="account" aria-expanded="false" aria-controls="accountList"><svg class="avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0" stroke-linecap="round"/></svg>
@@ -38,7 +57,7 @@
 <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="3" width="13" height="17" rx="2"/><path d="M5 6H3v15h11"/></svg>Moje sbírka</button>
 <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7 0 12 6c5-6 14-1 9 6Z"/></svg>Wishlist</button>
 </div>
-<button id="privacy" type="button" aria-controls="balance stats" aria-label="Skrýt hodnotu portfolia" aria-pressed="false">
+<button id="privacy" type="button" aria-controls="balance stats trend" aria-label="Skrýt hodnotu portfolia" aria-pressed="false">
 <svg viewBox="0 0 56 44" aria-hidden="true">
 <path fill="#377486" d="M6 24Q4 14 8 5Q15 6 19 11Q28 8 37 11Q43 5 48 5Q52 14 50 24Q55 40 28 40Q1 40 6 24"/>
 <path fill="#ffebc5" d="M8 28Q10 10 28 20Q46 10 48 28Q50 38 28 38Q6 38 8 28"/>
@@ -46,7 +65,14 @@
 <g class="sleep"><path d="M13 24q5 4 10 0m10 0q5 4 10 0" stroke="#272532" stroke-width="2.3" stroke-linecap="round" fill="none"/><text x="32" y="12" transform="rotate(-12 32 12)" fill="#daceff" stroke="#151928" stroke-width="2.6" paint-order="stroke" font-size="12" font-weight="900">zzz</text></g>
 <path d="M19 30q9 3 18 0" fill="none" stroke="#372f38" stroke-width="1.5"/><path d="M20 30l2-4 2 5m8 0 2-5 2 4" fill="white" stroke="#372f38" stroke-width=".8"/>
 </svg></button></div>
-</header><main><p class="muted">OSOBNÍ TCG PORTFOLIO / DEMO</p><h2 id="heading">Přehled sbírky</h2><div class="stats" id="stats"></div><section class="panel" style="margin-top:20px"><strong>Přidat vlastní kartu</strong><p class="muted">Zadej údaje a odhad ceny ručně.</p><form id="add"><input name="name" placeholder="Název karty" required><input name="set" placeholder="Edice / číslo" required><input name="price" type="number" min="0" step="1" placeholder="Cena Kč" required><button>Přidat do sbírky</button></form></section><div class="toolbar"><input id="search" placeholder="Vyhledat kartu nebo edici…"><select id="sort"><option value="name">Podle názvu</option><option value="high">Nejdražší</option><option value="low">Nejlevnější</option></select></div><div class="cards" id="cards"></div><footer>Ukázkové ceny, nikoli živá tržní data. Vlastní karty a změny se ukládají v tomto prohlížeči, pokud podporuje lokální úložiště.</footer></main><script>
+</header><main><p class="muted">OSOBNÍ TCG PORTFOLIO / DEMO</p><h2 id="heading">Přehled sbírky</h2><div class="stats" id="stats"></div>
+<section id="trend" class="panel" aria-labelledby="trendTitle">
+<div class="trendHead"><div><h3 id="trendTitle">Vývoj hodnoty sbírky</h3><small id="sample">Ukázková data · bez skutečné historie</small></div>
+<div id="ranges" role="group" aria-label="Období grafu"></div></div>
+<div id="trendRead"><strong id="pointValue"></strong><em id="diff"></em><span id="pointTime"></span></div>
+<svg id="plot" role="img" tabindex="0" aria-label="Ukázkový vývoj hodnoty v Kč. Šipkami vlevo a vpravo procházej body."></svg>
+</section>
+<section class="panel" style="margin-top:20px"><strong>Přidat vlastní kartu</strong><p class="muted">Zadej údaje a odhad ceny ručně.</p><form id="add"><input name="name" placeholder="Název karty" required><input name="set" placeholder="Edice / číslo" required><input name="price" type="number" min="0" step="1" placeholder="Cena Kč" required><button>Přidat do sbírky</button></form></section><div class="toolbar"><input id="search" placeholder="Vyhledat kartu nebo edici…"><select id="sort"><option value="name">Podle názvu</option><option value="high">Nejdražší</option><option value="low">Nejlevnější</option></select></div><div class="cards" id="cards"></div><footer>Ukázkové ceny, nikoli živá tržní data. Vlastní karty a změny se ukládají v tomto prohlížeči, pokud podporuje lokální úložiště.</footer></main><script>
 const demo=[{id:1,name:'Charizard ex',set:'151 · 199/165',price:5490,emoji:'🔥'},{id:2,name:'Magikarp',set:'Paldea Evolved · 203/193',price:8250,emoji:'🌊'},{id:3,name:'Pikachu',set:'Crown Zenith · 160/159',price:3200,emoji:'⚡'},{id:4,name:'Mew ex',set:'Paldean Fates · 232/091',price:7900,emoji:'✦'}];let state={custom:[],owned:[1,3],wish:[2,4]};try{state=JSON.parse(localStorage.getItem('pokevault-v1'))||state}catch{}let tab='Přehled';const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('cs-CZ').format(n)+' Kč';
 const account=$('account'), accountList=$('accountList');
 function showAccount(open){
@@ -82,4 +108,86 @@ privacy.onclick=()=>{
  displayBalance();render()
 };
 displayBalance();
-function save(){try{localStorage.setItem('pokevault-v1',JSON.stringify(state))}catch{}render()}function el(tag,txt,cls){let e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}function toggle(key,id){state[key]=state[key].includes(id)?state[key].filter(x=>x!==id):[...state[key],id];save()}function render(){let all=[...demo,...state.custom],owned=all.filter(c=>state.owned.includes(c.id));$('nav').replaceChildren();for(let t of ['Přehled','Moje sbírka','Katalog','Wishlist']){let b=el('button',t,t===tab?'active':'');b.onclick=()=>{tab=t;render()};$('nav').append(b)}$('heading').textContent=tab==='Přehled'?'Přehled sbírky':tab;$('stats').replaceChildren();for(let [label,val] of [['Odhad hodnoty',concealed?'••• ••• Kč':fmt(owned.reduce((s,c)=>s+c.price,0))],['Karty ve sbírce',owned.length],['Wishlist',state.wish.length]]){let p=el('div','','panel');p.append(el('div',label,'muted'),el('div',val,'big'));$('stats').append(p)}let q=$('search').value.toLowerCase(),list=all.filter(c=>(tab==='Moje sbírka'?state.owned.includes(c.id):tab==='Wishlist'?state.wish.includes(c.id):true)&&(c.name+' '+c.set).toLowerCase().includes(q));list.sort((a,b)=>$('sort').value==='high'?b.price-a.price:$('sort').value==='low'?a.price-b.price:a.name.localeCompare(b.name));$('cards').replaceChildren();for(let c of list){let a=el('article','');a.append(el('div',c.emoji||'◈','art'),el('h3',c.name),el('div',c.set,'muted'),el('p',c.id<=4?'PSA 10 · EN · DEMO':'Vlastní karta · ruční cena','tag'),el('div',fmt(c.price),'big'));for(let [key,label] of [['owned','Sbírka'],['wish','Wishlist']]){let b=el('button',(state[key].includes(c.id)?'✓ ':'+ ')+label);b.onclick=()=>toggle(key,c.id);a.append(b)}if(c.id>4){let b=el('button','Upravit cenu');b.onclick=()=>{let v=prompt('Nová cena v Kč',c.price);if(v!==null&&v.trim()&&Number.isFinite(+v)&&+v>=0){c.price=+v;save()}};a.append(b)}$('cards').append(a)}if(!list.length)$('cards').append(el('p','Žádné odpovídající karty.','muted'))} $('search').oninput=render;$('sort').onchange=render;$('add').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),id=Date.now();state.custom.push({id,name:f.get('name'),set:f.get('set'),price:Number(f.get('price'))});state.owned.push(id);e.target.reset();tab='Moje sbírka';save()};render();</script></html>
+function save(){try{localStorage.setItem('pokevault-v1',JSON.stringify(state))}catch{}render()}function el(tag,txt,cls){let e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}function toggle(key,id){state[key]=state[key].includes(id)?state[key].filter(x=>x!==id):[...state[key],id];save()}
+const periods=['Vše','Rok','6 měs.','Měsíc','Týden','Den'];
+let spanIndex=1,points=[],selected=0;
+const plot=$('plot');
+
+function demoHistory(end){
+ const start=new Date(end);
+ if(spanIndex===5)start.setTime(+end-86400000);
+ else if(spanIndex===4)start.setDate(start.getDate()-7);
+ else{
+  start.setDate(1);start.setMonth(start.getMonth()-[36,12,6,1][spanIndex]);
+  start.setDate(Math.min(end.getDate(),new Date(start.getFullYear(),start.getMonth()+1,0).getDate()))
+ }
+ const count=[108,104,78,60,56,48][spanIndex];
+ return Array.from({length:count+1},(_,i)=>{
+  const t=new Date(+start+(end-start)*i/count),d=(end-t)/86400000;
+  const value=Math.round(8690-4.8*d-450*Math.sin(d/31)-175*Math.sin(d/6)-93*Math.sin(d*1.6)-32*Math.sin(d*9)-12*Math.sin(d*39));
+  return {t,value}
+ })
+}
+function showPoint(i){
+ selected=Math.max(0,Math.min(points.length-1,i));
+ const p=points[selected],delta=p.value-points[0].value;
+ $('pointValue').textContent=fmt(p.value);
+ $('diff').textContent=(delta>0?'+':'')+fmt(delta)+' od začátku období';
+ $('diff').style.color=delta<0?'#ff9da7':'#6ce0bc';
+ $('pointTime').textContent=p.t.toLocaleString('cs-CZ',{dateStyle:'medium',timeStyle:'short'});
+ $('marker').setAttribute('transform','translate('+p.x+' '+p.y+')');
+ $('guide').setAttribute('x1',p.x);$('guide').setAttribute('x2',p.x);
+}
+function drawPlot(){
+ if(!points.length||plot.hasAttribute('hidden')||!plot.clientWidth)return;
+ const w=plot.clientWidth,h=plot.clientHeight,l=w<480?62:86,r=w-12,b=h-34;
+ const values=points.map(p=>p.value),min=Math.min(...values),max=Math.max(...values);
+ const step=[10,20,25,50,100,200,250,500,1000,1500,2000].find(v=>v*4>=max-min)||Math.ceil((max-min)/4);
+ const low=Math.floor(min/step)*step,high=Math.max(low+step,Math.ceil(max/step)*step);
+ let svg='<defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#956dff" stop-opacity=".38"/><stop offset="1" stop-color="#956dff" stop-opacity=".01"/></linearGradient></defs>';
+ for(let v=low;v<=high;v+=step){
+  const y=b-(b-16)*(v-low)/(high-low);
+  svg+='<path d="M'+l+' '+y+'H'+r+'" stroke="#32374e" stroke-dasharray="4 5"/><text x="'+(l-9)+'" y="'+(y+4)+'" text-anchor="end">'+fmt(v)+'</text>'
+ }
+ const first=+points[0].t,last=+points.at(-1).t;
+ for(const p of points){p.x=l+(r-l)*(p.t-first)/(last-first);p.y=b-(b-16)*(p.value-low)/(high-low)}
+ const ticks=w<390?2:w<650?4:6;
+ for(let j=0;j<=ticks;j++){
+  const t=new Date(first+(last-first)*j/ticks);
+  const label=spanIndex===5?(j===0?'Včera':j===ticks?'Dnes':t.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})):t.toLocaleDateString('cs-CZ',spanIndex<2?{month:'short',year:'2-digit'}:{day:'numeric',month:'numeric'});
+  svg+='<text x="'+(l+(r-l)*j/ticks)+'" y="'+(h-8)+'" text-anchor="'+(j===ticks?'end':j?'middle':'start')+'">'+label+'</text>'
+ }
+ const path='M'+points.map(p=>p.x.toFixed(2)+' '+p.y.toFixed(2)).join('L');
+ plot.innerHTML=svg+'<path d="'+path+'V'+b+'H'+l+'Z" fill="url(#wash)"/><path d="'+path+'" stroke="#ae90ff" stroke-width="2.6" stroke-linejoin="round" fill="none"/><line id="guide" y1="12" y2="'+b+'" stroke="#c7b5ff" stroke-dasharray="3 4"/><g id="marker"><circle r="10" fill="#aa80ff44"/><circle r="5" stroke="white" stroke-width="2" fill="#8051ec"/></g>';
+ showPoint(selected)
+}
+function updateTrend(){
+ $('trend').hidden=tab!=='Přehled';
+
+ plot.toggleAttribute('hidden',concealed);
+ $('ranges').hidden=$('trendRead').hidden=concealed;
+ $('sample').textContent=concealed?'Hodnota i graf jsou skryté.':'Ukázková data · bez skutečné historie';
+ plot.replaceChildren();points=[];
+ for(const id of ['pointValue','pointTime','diff'])$(id).textContent='';
+ if(concealed||$('trend').hidden)return;
+ Array.from($('ranges').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===spanIndex)));
+ points=demoHistory(new Date());selected=points.length-1;drawPlot()
+}
+periods.forEach((name,i)=>{
+ const btn=el('button',name);
+ btn.onclick=()=>{spanIndex=i;updateTrend()};
+ $('ranges').append(btn)
+});
+function pickPoint(e){
+ if(!points.length)return;
+ const x=e.clientX-plot.getBoundingClientRect().left;
+ showPoint(points.reduce((best,p,i)=>Math.abs(p.x-x)<Math.abs(points[best].x-x)?i:best,0))
+}
+plot.onpointermove=plot.onpointerdown=pickPoint;
+plot.onpointerleave=e=>{if(points.length&&e.pointerType==='mouse')showPoint(points.length-1)};
+plot.onkeydown=e=>{
+ if(!points.length||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+ e.preventDefault();showPoint(({ArrowLeft:selected-1,ArrowRight:selected+1,Home:0,End:points.length-1})[e.key])
+};
+new ResizeObserver(drawPlot).observe(plot);
+function render(){updateTrend();let all=[...demo,...state.custom],owned=all.filter(c=>state.owned.includes(c.id));$('nav').replaceChildren();for(let t of ['Přehled','Moje sbírka','Katalog','Wishlist']){let b=el('button',t,t===tab?'active':'');b.onclick=()=>{tab=t;render()};$('nav').append(b)}$('heading').textContent=tab==='Přehled'?'Přehled sbírky':tab;$('stats').replaceChildren();for(let [label,val] of [['Odhad hodnoty',concealed?'••• ••• Kč':fmt(owned.reduce((s,c)=>s+c.price,0))],['Karty ve sbírce',owned.length],['Wishlist',state.wish.length]]){let p=el('div','','panel');p.append(el('div',label,'muted'),el('div',val,'big'));$('stats').append(p)}let q=$('search').value.toLowerCase(),list=all.filter(c=>(tab==='Moje sbírka'?state.owned.includes(c.id):tab==='Wishlist'?state.wish.includes(c.id):true)&&(c.name+' '+c.set).toLowerCase().includes(q));list.sort((a,b)=>$('sort').value==='high'?b.price-a.price:$('sort').value==='low'?a.price-b.price:a.name.localeCompare(b.name));$('cards').replaceChildren();for(let c of list){let a=el('article','');a.append(el('div',c.emoji||'◈','art'),el('h3',c.name),el('div',c.set,'muted'),el('p',c.id<=4?'PSA 10 · EN · DEMO':'Vlastní karta · ruční cena','tag'),el('div',fmt(c.price),'big'));for(let [key,label] of [['owned','Sbírka'],['wish','Wishlist']]){let b=el('button',(state[key].includes(c.id)?'✓ ':'+ ')+label);b.onclick=()=>toggle(key,c.id);a.append(b)}if(c.id>4){let b=el('button','Upravit cenu');b.onclick=()=>{let v=prompt('Nová cena v Kč',c.price);if(v!==null&&v.trim()&&Number.isFinite(+v)&&+v>=0){c.price=+v;save()}};a.append(b)}$('cards').append(a)}if(!list.length)$('cards').append(el('p','Žádné odpovídající karty.','muted'))} $('search').oninput=render;$('sort').onchange=render;$('add').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),id=Date.now();state.custom.push({id,name:f.get('name'),set:f.get('set'),price:Number(f.get('price'))});state.owned.push(id);e.target.reset();tab='Moje sbírka';save()};render();</script></html>
