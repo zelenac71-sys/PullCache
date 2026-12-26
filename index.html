@@ -18,10 +18,26 @@
 @media(max-width:1060px){header{gap:17px 10px;padding-block:17px}#nav{order:3;width:100%}}
 @media(max-width:520px){header{padding-inline:14px}.profile{gap:6px}.profile .avatar{width:30px;height:30px;padding:5px}.identity b,#balance{font-size:12px}#balance{min-width:71px}#privacy{width:45px;height:40px}#privacy svg{width:43px}.brand{gap:6px;font-size:21px}.brand-ball{width:35px;height:35px}.wordmark small{font-size:10px}#nav{gap:6px}#nav button{flex:auto;font-size:13px;padding:10px 5px}}
 @media(max-width:355px){.profile{width:100%;justify-content:flex-end}#nav{display:grid;grid-template-columns:1fr 1fr}}
+
+.profile{position:relative}
+#account{display:flex;align-items:center;text-align:left;gap:9px;padding:3px;border:0;background:transparent}
+#account:hover,#account[aria-expanded=true]{background:#1b1b31}
+#account b:after{content:'';display:inline-block;width:6px;height:6px;border:solid #c0afff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:0 0 3px 10px}
+#account[aria-expanded=true] b:after{transform:rotate(225deg);margin-bottom:0}
+#accountList{position:absolute;right:0;top:calc(100% + 10px);z-index:10;background:#16192a;padding:6px;border:1px solid #383b56;border-radius:14px;box-shadow:0 14px 36px #0008;width:min(224px,90vw)}
+#accountList button{width:100%;text-align:left;background:transparent;border:0;font-size:14px;display:flex;align-items:center;gap:12px}
+#accountList svg{width:18px;height:18px;stroke:#bdaaff;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#accountList button:hover,#accountList button:focus-visible{background:#302853}
+@media(max-width:520px){#account{gap:5px;padding:0}}
 </style><header><h1 class="brand" tabindex="0" aria-label="PullCache – Beyond collecting."><svg class="brand-ball" viewBox="0 0 44 44" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><circle class="ball-light" cx="22" cy="21" r="24" fill="url(#glow)"/><path d="M3 22 A19 19 0 0 0 41 22 Z" fill="#f5f5fa" stroke="#242638" stroke-width="3"/><g class="ball-top"><path d="M3 22 A19 19 0 0 1 41 22 Z" fill="#ef4444" stroke="#242638" stroke-width="3"/><path d="M9 15 Q13 7 22 7" stroke="#ffb1b1" stroke-width="3" fill="none" stroke-linecap="round"/></g><circle cx="22" cy="22" r="7" fill="#fff" stroke="#242638" stroke-width="3"/><circle cx="22" cy="22" r="3" fill="#d5d9e7"/></svg><span class="wordmark"><span>Pull<strong>Cache</strong></span><small lang="en">Beyond collecting.</small></span></h1><nav id="nav"></nav>
 <div class="profile" role="group" aria-label="Ukázkový profil">
-<svg class="avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0" stroke-linecap="round"/></svg>
-<div class="identity"><b>Jakub</b><span id="balance" title="Hodnota portfolia · ukázková částka"></span></div>
+<button type="button" id="account" aria-expanded="false" aria-controls="accountList"><svg class="avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0" stroke-linecap="round"/></svg>
+<span class="identity"><b>Jakub</b><span id="balance" title="Hodnota portfolia · ukázková částka"></span></span></button>
+<div id="accountList" hidden>
+<button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-7v-7h-4v7H3z"/></svg>Přehled</button>
+<button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="3" width="13" height="17" rx="2"/><path d="M5 6H3v15h11"/></svg>Moje sbírka</button>
+<button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7 0 12 6c5-6 14-1 9 6Z"/></svg>Wishlist</button>
+</div>
 <button id="privacy" type="button" aria-controls="balance stats" aria-label="Skrýt hodnotu portfolia" aria-pressed="false">
 <svg viewBox="0 0 56 44" aria-hidden="true">
 <path fill="#377486" d="M6 24Q4 14 8 5Q15 6 19 11Q28 8 37 11Q43 5 48 5Q52 14 50 24Q55 40 28 40Q1 40 6 24"/>
@@ -32,6 +48,25 @@
 </svg></button></div>
 </header><main><p class="muted">OSOBNÍ TCG PORTFOLIO / DEMO</p><h2 id="heading">Přehled sbírky</h2><div class="stats" id="stats"></div><section class="panel" style="margin-top:20px"><strong>Přidat vlastní kartu</strong><p class="muted">Zadej údaje a odhad ceny ručně.</p><form id="add"><input name="name" placeholder="Název karty" required><input name="set" placeholder="Edice / číslo" required><input name="price" type="number" min="0" step="1" placeholder="Cena Kč" required><button>Přidat do sbírky</button></form></section><div class="toolbar"><input id="search" placeholder="Vyhledat kartu nebo edici…"><select id="sort"><option value="name">Podle názvu</option><option value="high">Nejdražší</option><option value="low">Nejlevnější</option></select></div><div class="cards" id="cards"></div><footer>Ukázkové ceny, nikoli živá tržní data. Vlastní karty a změny se ukládají v tomto prohlížeči, pokud podporuje lokální úložiště.</footer></main><script>
 const demo=[{id:1,name:'Charizard ex',set:'151 · 199/165',price:5490,emoji:'🔥'},{id:2,name:'Magikarp',set:'Paldea Evolved · 203/193',price:8250,emoji:'🌊'},{id:3,name:'Pikachu',set:'Crown Zenith · 160/159',price:3200,emoji:'⚡'},{id:4,name:'Mew ex',set:'Paldean Fates · 232/091',price:7900,emoji:'✦'}];let state={custom:[],owned:[1,3],wish:[2,4]};try{state=JSON.parse(localStorage.getItem('pokevault-v1'))||state}catch{}let tab='Přehled';const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('cs-CZ').format(n)+' Kč';
+const account=$('account'), accountList=$('accountList');
+function showAccount(open){
+ accountList.hidden=!open;
+ account.setAttribute('aria-expanded',String(open));
+}
+account.onclick=()=>showAccount(accountList.hidden);
+function dismissAccount(e){
+ if(!account.contains(e.target)&&!accountList.contains(e.target))showAccount(false)
+}
+document.addEventListener('click',dismissAccount);
+document.addEventListener('focusin',dismissAccount);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!accountList.hidden){showAccount(false);account.focus()}
+});
+accountList.onclick=e=>{
+ const item=e.target.closest('button');
+ if(!item)return;
+ tab=item.textContent.trim();$('search').value='';showAccount(false);render();account.focus()
+};
 let concealed=false;
 try{concealed=localStorage.getItem('pullcache-hide')==='1'}catch{}
 const privacy=$('privacy');
